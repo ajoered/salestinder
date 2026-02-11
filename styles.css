@@ -1,0 +1,335 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #1a1a2e;
+  color: #eee;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.app {
+  width: 100%;
+  max-width: 400px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+header {
+  text-align: center;
+}
+
+header h1 {
+  font-size: 28px;
+  color: #e94560;
+  letter-spacing: 1px;
+}
+
+.tagline {
+  font-size: 14px;
+  color: #888;
+  margin-top: 4px;
+}
+
+/* --- Card Stack --- */
+.card-container {
+  position: relative;
+  width: 320px;
+  height: 420px;
+}
+
+.card {
+  position: absolute;
+  width: 320px;
+  height: 420px;
+  background: #16213e;
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  cursor: grab;
+  user-select: none;
+  transition: box-shadow 0.2s;
+  touch-action: none;
+}
+
+.card:active {
+  cursor: grabbing;
+}
+
+.card .avatar {
+  width: 100%;
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 80px;
+  background: linear-gradient(135deg, #0f3460, #533483);
+}
+
+.card .info {
+  padding: 20px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.card .name {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.card .title {
+  font-size: 14px;
+  color: #e94560;
+  font-weight: 500;
+}
+
+.card .company {
+  font-size: 13px;
+  color: #aaa;
+}
+
+.card .stats {
+  margin-top: auto;
+  display: flex;
+  gap: 16px;
+  font-size: 12px;
+  color: #888;
+}
+
+.card .stats span {
+  background: rgba(233, 69, 96, 0.15);
+  padding: 4px 10px;
+  border-radius: 20px;
+  color: #e94560;
+}
+
+/* Stacked cards behind */
+.card:nth-child(2) {
+  transform: scale(0.95) translateY(10px);
+  z-index: -1;
+  opacity: 0.7;
+}
+
+.card:nth-child(3) {
+  transform: scale(0.90) translateY(20px);
+  z-index: -2;
+  opacity: 0.4;
+}
+
+/* Swipe stamp overlays */
+.card .stamp {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%) rotate(-15deg);
+  font-size: 48px;
+  font-weight: 900;
+  padding: 8px 20px;
+  border: 5px solid;
+  border-radius: 12px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.1s;
+}
+
+.card .stamp-like {
+  left: 20px;
+  color: #4ecca3;
+  border-color: #4ecca3;
+}
+
+.card .stamp-pass {
+  right: 20px;
+  color: #e94560;
+  border-color: #e94560;
+}
+
+/* --- Buttons --- */
+.buttons {
+  display: flex;
+  gap: 40px;
+}
+
+.btn {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 3px solid;
+  background: transparent;
+  font-size: 28px;
+  cursor: pointer;
+  transition: transform 0.15s, background 0.15s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn:active {
+  transform: scale(0.9);
+}
+
+.btn-pass {
+  color: #e94560;
+  border-color: #e94560;
+}
+
+.btn-pass:hover {
+  background: rgba(233, 69, 96, 0.15);
+}
+
+.btn-like {
+  color: #4ecca3;
+  border-color: #4ecca3;
+}
+
+.btn-like:hover {
+  background: rgba(78, 204, 163, 0.15);
+}
+
+/* --- Empty State --- */
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.empty-state h2 {
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+
+.empty-state p {
+  color: #888;
+}
+
+/* --- Modal --- */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.modal {
+  background: #16213e;
+  border-radius: 16px;
+  padding: 32px;
+  width: 340px;
+  text-align: center;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.6);
+}
+
+.modal h2 {
+  color: #4ecca3;
+  margin-bottom: 8px;
+}
+
+.modal p {
+  color: #aaa;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+.modal input[type="email"] {
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid #333;
+  border-radius: 8px;
+  background: #0f3460;
+  color: #eee;
+  font-size: 16px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.modal input[type="email"]:focus {
+  border-color: #4ecca3;
+}
+
+.modal-buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.modal-buttons button {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.modal-buttons button:hover {
+  opacity: 0.85;
+}
+
+.btn-cancel {
+  background: #333;
+  color: #eee;
+}
+
+.btn-submit {
+  background: #4ecca3;
+  color: #1a1a2e;
+}
+
+/* --- Toast --- */
+.toast {
+  position: fixed;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #4ecca3;
+  color: #1a1a2e;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  z-index: 200;
+  animation: fadeInUp 0.3s ease;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateX(-50%) translateY(10px); }
+  to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+/* Swipe animation */
+.card.swiping-right {
+  animation: swipeRight 0.4s ease forwards;
+}
+
+.card.swiping-left {
+  animation: swipeLeft 0.4s ease forwards;
+}
+
+@keyframes swipeRight {
+  to { transform: translateX(150%) rotate(20deg); opacity: 0; }
+}
+
+@keyframes swipeLeft {
+  to { transform: translateX(-150%) rotate(-20deg); opacity: 0; }
+}
+
+.hidden {
+  display: none !important;
+}

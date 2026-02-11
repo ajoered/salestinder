@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SalesTinder - Swipe on Sales Pros</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>SalesTinder</h1>
+      <p class="tagline">Find your next sales superstar</p>
+    </header>
+
+    <div class="card-container" id="cardContainer">
+      <!-- Cards are injected by JS -->
+    </div>
+
+    <div class="buttons">
+      <button class="btn btn-pass" id="btnPass" aria-label="Pass">&#10005;</button>
+      <button class="btn btn-like" id="btnLike" aria-label="Like">&#10084;</button>
+    </div>
+
+    <div class="empty-state hidden" id="emptyState">
+      <h2>No more profiles!</h2>
+      <p>You've seen everyone. Check back later.</p>
+    </div>
+  </div>
+
+  <!-- Email Modal -->
+  <div class="modal-overlay hidden" id="modalOverlay">
+    <div class="modal">
+      <h2>Interested?</h2>
+      <p id="modalProfileName"></p>
+      <form id="emailForm">
+        <input type="email" id="emailInput" placeholder="Enter your email" required>
+        <div class="modal-buttons">
+          <button type="button" class="btn-cancel" id="btnCancel">Cancel</button>
+          <button type="submit" class="btn-submit">Submit</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast hidden" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
