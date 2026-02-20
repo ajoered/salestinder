@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Salary Calculator — hyrise</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="salary-calculator.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#" class="logo">
+        <svg class="logo-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="32" height="32" rx="8" fill="#E87060"/>
+          <path d="M8 8h4v7h8V8h4v16h-4v-6H12v6H8V8z" fill="white"/>
+        </svg>
+        <span class="logo-text">hyrise</span>
+      </a>
+      <nav class="header-nav">
+        <a href="#">Platform</a>
+        <a href="#">For Companies</a>
+        <a href="#">For Candidates</a>
+        <a href="#" class="nav-cta">Get Started</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-badge">Free Tool</div>
+      <h1 class="hero-title">Sales Salary <span class="accent">Calculator</span></h1>
+      <p class="hero-sub">Get an instant, data-driven salary benchmark for your role or open position — powered by real market data from 10,000+ sales hires.</p>
+
+      <!-- Mode Selector -->
+      <div class="mode-selector">
+        <button class="mode-btn active" id="modeCandidateBtn" data-mode="candidate">
+          <span class="mode-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          </span>
+          <span class="mode-label">I'm a Candidate</span>
+          <span class="mode-desc">Get your market salary range</span>
+        </button>
+        <button class="mode-btn" id="modeCompanyBtn" data-mode="company">
+          <span class="mode-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="15" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg>
+          </span>
+          <span class="mode-label">I'm a Company</span>
+          <span class="mode-desc">Benchmark your offer competitively</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Upload Section -->
+    <section class="upload-section" id="uploadSection">
+      <div class="upload-card">
+
+        <!-- Candidate Panel -->
+        <div class="panel" id="candidatePanel">
+          <div class="panel-header">
+            <h2>Upload your CV or LinkedIn</h2>
+            <p>We'll analyse your experience and seniority to generate a personalised salary band.</p>
+          </div>
+
+          <div class="input-tabs">
+            <button class="tab-btn active" data-tab="cv">Upload CV</button>
+            <button class="tab-btn" data-tab="linkedin">LinkedIn URL</button>
+          </div>
+
+          <div class="tab-panel" id="cvTab">
+            <div class="drop-zone" id="candidateDropZone">
+              <div class="drop-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              </div>
+              <p class="drop-title">Drop your CV here</p>
+              <p class="drop-sub">PDF, Word, or plain text — up to 5MB</p>
+              <label class="file-btn">
+                Browse file
+                <input type="file" id="candidateFile" accept=".pdf,.doc,.docx,.txt" hidden>
+              </label>
+              <p class="file-chosen hidden" id="candidateFileName"></p>
+            </div>
+          </div>
+
+          <div class="tab-panel hidden" id="linkedinTab">
+            <div class="linkedin-input-wrap">
+              <div class="linkedin-icon">
+                <svg viewBox="0 0 24 24" fill="#0A66C2"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+              </div>
+              <input type="url" class="linkedin-input" id="linkedinUrl" placeholder="https://linkedin.com/in/your-profile" />
+            </div>
+            <p class="input-hint">We only read your public profile — nothing is stored.</p>
+          </div>
+
+          <div class="role-hint">
+            <label class="hint-label">Or tell us your current role <span>(optional)</span></label>
+            <input type="text" class="role-input" id="candidateRole" placeholder="e.g. Account Executive, VP Sales, SDR…">
+          </div>
+
+          <button class="analyze-btn" id="candidateAnalyzeBtn">
+            <span class="btn-text">Analyse My Salary</span>
+            <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </div>
+
+        <!-- Company Panel -->
+        <div class="panel hidden" id="companyPanel">
+          <div class="panel-header">
+            <h2>Upload your Job Description</h2>
+            <p>We'll benchmark your compensation package against real market data to help you attract top talent.</p>
+          </div>
+
+          <div class="drop-zone" id="companyDropZone">
+            <div class="drop-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            </div>
+            <p class="drop-title">Drop your Job Description here</p>
+            <p class="drop-sub">PDF, Word, or plain text — up to 5MB</p>
+            <label class="file-btn">
+              Browse file
+              <input type="file" id="companyFile" accept=".pdf,.doc,.docx,.txt" hidden>
+            </label>
+            <p class="file-chosen hidden" id="companyFileName"></p>
+          </div>
+
+          <div class="role-hint">
+            <label class="hint-label">Or describe the role <span>(optional)</span></label>
+            <input type="text" class="role-input" id="companyRole" placeholder="e.g. Enterprise AE, Head of Sales, BDR Manager…">
+          </div>
+
+          <div class="company-fields">
+            <div class="field-group">
+              <label class="hint-label">Industry</label>
+              <select class="role-input" id="companyIndustry">
+                <option value="">Select industry…</option>
+                <option value="saas">SaaS / Software</option>
+                <option value="fintech">FinTech</option>
+                <option value="healthtech">HealthTech</option>
+                <option value="ecommerce">E-Commerce</option>
+                <option value="media">Media & Adtech</option>
+                <option value="consulting">Consulting</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="hint-label">Company Stage</label>
+              <select class="role-input" id="companyStage">
+                <option value="">Select stage…</option>
+                <option value="startup">Early Stage (Seed/Series A)</option>
+                <option value="scaleup">Scale-up (Series B/C)</option>
+                <option value="growth">Growth (Series D+)</option>
+                <option value="enterprise">Enterprise / Public</option>
+              </select>
+            </div>
+          </div>
+
+          <button class="analyze-btn" id="companyAnalyzeBtn">
+            <span class="btn-text">Benchmark This Role</span>
+            <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Processing Overlay -->
+    <div class="processing-overlay hidden" id="processingOverlay">
+      <div class="processing-card">
+        <div class="spinner-wrap">
+          <svg class="spinner" viewBox="0 0 50 50">
+            <circle class="spinner-track" cx="25" cy="25" r="20" fill="none" stroke-width="4"/>
+            <circle class="spinner-fill" cx="25" cy="25" r="20" fill="none" stroke-width="4" stroke-dasharray="80 126"/>
+          </svg>
+        </div>
+        <p class="processing-title" id="processingTitle">Analysing your profile…</p>
+        <div class="processing-steps">
+          <p class="step" id="step1">Identifying role &amp; seniority</p>
+          <p class="step" id="step2">Scanning market data</p>
+          <p class="step" id="step3">Calculating salary band</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Results Section -->
+    <section class="results-section hidden" id="resultsSection">
+      <div class="results-header">
+        <div class="results-badge" id="resultsBadge">Candidate Report</div>
+        <h2 class="results-title">Your Salary <span class="accent">Benchmark</span></h2>
+        <p class="results-sub" id="resultsSub">Based on 10,000+ data points from recent sales hires across Europe.</p>
+      </div>
+
+      <!-- Role Identified -->
+      <div class="role-identified" id="roleIdentified">
+        <span class="role-tag" id="roleTag"></span>
+        <span class="seniority-tag" id="seniorityTag"></span>
+        <span class="location-tag">Europe</span>
+      </div>
+
+      <!-- Salary Band Visualiser -->
+      <div class="salary-band-card">
+        <div class="band-labels">
+          <div class="band-label">
+            <span class="label-val" id="minSalary"></span>
+            <span class="label-name">Base Minimum</span>
+          </div>
+          <div class="band-label center">
+            <span class="label-val accent large" id="medSalary"></span>
+            <span class="label-name">Market Median</span>
+          </div>
+          <div class="band-label right">
+            <span class="label-val" id="maxSalary"></span>
+            <span class="label-name">Base Maximum</span>
+          </div>
+        </div>
+        <div class="band-track">
+          <div class="band-fill" id="bandFill"></div>
+          <div class="band-marker" id="bandMarker"></div>
+        </div>
+        <div class="ote-row">
+          <div class="ote-item">
+            <span class="ote-label">OTE Range</span>
+            <span class="ote-val" id="oteRange"></span>
+          </div>
+          <div class="ote-divider"></div>
+          <div class="ote-item">
+            <span class="ote-label">Variable Component</span>
+            <span class="ote-val" id="variableComp"></span>
+          </div>
+          <div class="ote-divider"></div>
+          <div class="ote-item">
+            <span class="ote-label">Market Percentile</span>
+            <span class="ote-val accent" id="marketPercentile"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Insights Grid -->
+      <div class="insights-grid" id="insightsGrid">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Company-only: Competitiveness Score -->
+      <div class="competitiveness-card hidden" id="competitivenessCard">
+        <h3 class="comp-title">Offer Competitiveness</h3>
+        <div class="comp-bars">
+          <div class="comp-bar-row">
+            <span class="comp-bar-label">Vs. Direct Competitors</span>
+            <div class="comp-bar-track">
+              <div class="comp-bar-fill" id="compBar1" style="width:0%"></div>
+            </div>
+            <span class="comp-bar-val" id="compVal1"></span>
+          </div>
+          <div class="comp-bar-row">
+            <span class="comp-bar-label">Vs. Tech Industry Avg</span>
+            <div class="comp-bar-track">
+              <div class="comp-bar-fill" id="compBar2" style="width:0%"></div>
+            </div>
+            <span class="comp-bar-val" id="compVal2"></span>
+          </div>
+          <div class="comp-bar-row">
+            <span class="comp-bar-label">Candidate Acceptance Rate</span>
+            <div class="comp-bar-track">
+              <div class="comp-bar-fill accent" id="compBar3" style="width:0%"></div>
+            </div>
+            <span class="comp-bar-val" id="compVal3"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <div class="results-cta">
+        <div class="cta-card">
+          <div class="cta-content">
+            <h3 id="ctaHeadline"></h3>
+            <p id="ctaBody"></p>
+          </div>
+          <div class="cta-actions">
+            <a href="https://www.hyrise.com/en-en" target="_blank" class="btn-primary">Talk to hyrise</a>
+            <button class="btn-secondary" id="resetBtn">Start Over</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trust Bar -->
+      <div class="trust-bar">
+        <div class="trust-item">
+          <span class="trust-num">10,000+</span>
+          <span class="trust-label">Salary data points</span>
+        </div>
+        <div class="trust-divider"></div>
+        <div class="trust-item">
+          <span class="trust-num">500+</span>
+          <span class="trust-label">Companies benchmarked</span>
+        </div>
+        <div class="trust-divider"></div>
+        <div class="trust-item">
+          <span class="trust-num">Q4 2024</span>
+          <span class="trust-label">Data last updated</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a href="#" class="logo footer-logo">
+        <svg class="logo-icon" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="8" fill="#E87060"/><path d="M8 8h4v7h8V8h4v16h-4v-6H12v6H8V8z" fill="white"/></svg>
+        <span class="logo-text">hyrise</span>
+      </a>
+      <p class="footer-copy">© 2024 hyrise. All rights reserved. Data is for indicative purposes only.</p>
+      <div class="footer-links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="salary-calculator.js"></script>
+</body>
+</html>
